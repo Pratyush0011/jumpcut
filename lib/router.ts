@@ -4,7 +4,7 @@ import type { TaskName, TraceEntry } from "@/lib/schemas";
 
 export type ModelCall = (
   spec: ModelSpec,
-  req: { system: string; prompt: string; images: string[]; signal: AbortSignal },
+  req: { system: string; prompt: string; images: string[]; audio?: string; signal: AbortSignal },
 ) => Promise<{ text: string; inTokens: number; outTokens: number }>;
 
 export type RouteResult<T> =
@@ -44,6 +44,7 @@ export type RouteOpts<T> = {
   system: string;
   prompt: string;
   images?: string[];
+  audio?: string;
   schema: z.ZodType<T>;
   call: ModelCall;
   available: (spec: ModelSpec) => boolean; // key present, budget allows paid, etc.
@@ -79,7 +80,7 @@ export async function route<T>(o: RouteOpts<T>): Promise<RouteResult<T>> {
       const onOuter = () => ctl.abort(new Error("stopped"));
       o.signal?.addEventListener("abort", onOuter);
       try {
-        const r = await o.call(spec, { system: o.system, prompt, images, signal: ctl.signal });
+        const r = await o.call(spec, { system: o.system, prompt, images, audio: o.audio, signal: ctl.signal });
         tokens += r.inTokens + r.outTokens;
         cost += estCost(spec, r.inTokens, r.outTokens);
         let parsed: unknown;

@@ -7,3 +7,4 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+public/test-clip.mp4

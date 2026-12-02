@@ -66,7 +66,23 @@ export const PairwiseSchema = z.object({
 });
 export type Pairwise = z.infer<typeof PairwiseSchema>;
 
-export const TASKS = ["read_product", "write_film", "revise_shot", "critique", "pairwise"] as const;
+export const TranscriptSchema = z.object({
+  segments: z.array(z.object({ start: z.number().min(0), end: z.number().min(0), text: z.string().max(400) })).min(1).max(150),
+});
+export type Transcript = z.infer<typeof TranscriptSchema>;
+
+export const EditPlanSchema = z.object({
+  title: z.string().max(48),
+  location: z.string().max(40),
+  hooks: z.array(z.object({ id: z.enum(["A", "B", "C"]), label: z.string().max(40), open_with: z.number().int().min(-1), on_screen: z.string().max(48) })).min(1).max(3),
+  drop: z.array(z.number().int().min(0)).max(60),
+  highlights: z.array(z.string().max(24)).max(16),
+  punch_ins: z.array(z.object({ seg: z.number().int().min(0), zoom: z.union([z.literal(1), z.literal(1.25), z.literal(1.5)]) })).max(150),
+  notes: z.array(z.string().max(200)).max(6),
+});
+export type EditPlan = z.infer<typeof EditPlanSchema>;
+
+export const TASKS = ["read_product", "write_film", "revise_shot", "critique", "pairwise", "transcribe", "plan_edit"] as const;
 export type TaskName = (typeof TASKS)[number];
 
 /** Per-task output schemas (server parses every model reply with these). */
@@ -76,6 +92,8 @@ export const TASK_SCHEMAS: Record<TaskName, z.ZodType> = {
   revise_shot: ShotSchema,
   critique: CritiqueSchema,
   pairwise: PairwiseSchema,
+  transcribe: TranscriptSchema,
+  plan_edit: EditPlanSchema,
 };
 
 export type TraceEntry = {

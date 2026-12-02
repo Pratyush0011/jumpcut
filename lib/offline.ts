@@ -96,3 +96,19 @@ export function pairwise(i: { a: Shot; b: Shot }): Pairwise {
   const a = sum(i.a), b = sum(i.b);
   return a === b ? { better: "same", reason: "offline heuristic scores are equal" } : { better: a > b ? "A" : "B", reason: "offline heuristic score is higher" };
 }
+
+/** Offline transcribe: no model heard the audio, so segments are the code-detected speech regions with no words. */
+export function transcribe(input: { regions?: [number, number][] }) {
+  const r = (input?.regions ?? []).filter(([a, b]) => b > a);
+  return { segments: (r.length ? r : [[0, 1]]).map(([start, end]) => ({ start, end, text: "" })) };
+}
+
+/** Offline plan: keep everything, original order, alternate angles. No text is invented. */
+export function planEdit(input: { segments?: unknown[] }) {
+  const n = (input?.segments ?? []).length;
+  return {
+    title: "", location: "", hooks: [{ id: "A" as const, label: "original order", open_with: -1, on_screen: "" }], drop: [], highlights: [],
+    punch_ins: Array.from({ length: n }, (_, i) => ({ seg: i, zoom: ([1, 1.25, 1, 1.5] as const)[i % 4] })),
+    notes: ["Offline: no model was reachable, so nothing was cut and no text was written. Angles alternate by rule."],
+  };
+}

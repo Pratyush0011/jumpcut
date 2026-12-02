@@ -19,6 +19,8 @@ const OFFLINE: Record<TaskName, (input: any) => unknown> = {
   revise_shot: offline.reviseShot,
   critique: offline.critique,
   pairwise: offline.pairwise,
+  transcribe: offline.transcribe,
+  plan_edit: offline.planEdit,
 };
 
 export async function POST(req: Request, ctx: { params: Promise<{ name: string }> }) {
@@ -29,11 +31,13 @@ export async function POST(req: Request, ctx: { params: Promise<{ name: string }
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (!(await rateLimit(ip))) return NextResponse.json({ ok: false, error: "rate limited: slow down (30 calls/min)", trace: [] }, { status: 429 });
 
-  let body: { input: any; images?: string[]; filmId?: string; escalate?: boolean; tier?: Tier };
+  let body: { input: any; images?: string[]; audio?: string; filmId?: string; escalate?: boolean; tier?: Tier };
   try { body = await req.json(); } catch { return NextResponse.json({ ok: false, error: "bad json", trace: [] }, { status: 400 }); }
   const images = (body.images ?? []).slice(0, MAX_IMAGES);
   if (images.some((u) => typeof u !== "string" || !u.startsWith("data:image/") || u.length > MAX_IMAGE_CHARS))
     return NextResponse.json({ ok: false, error: "images must be downscaled data:image URLs", trace: [] }, { status: 400 });
+  const audio = typeof body.audio === "string" && body.audio.startsWith("data:audio/wav;base64,") && body.audio.length < 4_200_000 ? body.audio : undefined;
+  if (task === "transcribe" && !audio) return NextResponse.json({ ok: false, error: "transcribe needs a data:audio/wav URL under ~3 MB (about 90 s)", trace: [] }, { status: 400 });
   const filmId = String(body.filmId ?? ip).slice(0, 64);
 
   const b = await budget(filmId);
@@ -49,6 +53,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ name: string }
     system,
     prompt: p,
     images,
+    audio,
     schema: TASK_SCHEMAS[task],
     call: callModel,
     available: (spec) => hasKey(spec) && (spec.free || b.paidAllowed),

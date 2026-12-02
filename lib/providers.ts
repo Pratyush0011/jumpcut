@@ -17,10 +17,11 @@ function model(spec: ModelSpec) {
 }
 
 /** Real model call through the AI SDK. Images arrive as data: URLs (already downscaled client-side). */
-export const callModel: ModelCall = async (spec, { system, prompt, images, signal }) => {
+export const callModel: ModelCall = async (spec, { system, prompt, images, audio, signal }) => {
   const content = [
     { type: "text" as const, text: prompt },
     ...images.map((url) => ({ type: "image" as const, image: url.split(",")[1], mediaType: url.slice(5, url.indexOf(";")) })),
+    ...(audio ? [{ type: "file" as const, data: audio.split(",")[1], mediaType: "audio/wav" }] : []),
   ];
   const r = await generateText({
     model: model(spec),
