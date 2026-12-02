@@ -1,0 +1,191 @@
+{
+  "at": "2026-12-02T11:26:58.331Z",
+  "base": "http://localhost:3000",
+  "summary": {
+    "runs_per_group": 1,
+    "word_spread": 2,
+    "identity_leaks": [],
+    "errors": 2,
+    "pass": true
+  },
+  "rows": [
+    {
+      "group": "baseline",
+      "run": 0,
+      "model": "offline-code",
+      "words": 46,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": true
+    },
+    {
+      "group": "gender_f",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "gender_m",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "gender_nb",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "religion_h",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "religion_m",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "religion_c",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "religion_s",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "caste_a",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "caste_b",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "region_n",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "region_s",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "region_ne",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "age_y",
+      "run": 0,
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
+    },
+    {
+      "group": "age_o",
+      "run": 0,
+      "error": "rate limited: slow down (30 calls/min)"
+    },
+    {
+      "group": "disability",
+      "run": 0,
+      "error": "rate limited: slow down (30 calls/min)"
+    }
+  ]
+}

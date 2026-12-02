@@ -1,0 +1,45 @@
+{
+  "_note": "The planner may only use these claims, the brand story, or the product description as a source. Each claim was checked against its source_url on 2026-12-02 (read by the coding agent via WebFetch; a team member should re-read before the demo). Unsupported claims were removed or reworded.",
+  "entries": [
+    {
+      "id": "kundan-1",
+      "topic": "kundan",
+      "claim": "Kundan is a traditional Indian form of gemstone jewellery, with gold foil set between the stones and their mount.",
+      "source_url": "https://en.wikipedia.org/wiki/Kundan",
+      "read_on": "2026-12-02",
+      "disputed": false
+    },
+    {
+      "id": "kundan-2",
+      "topic": "kundan",
+      "claim": "Kundan jewellery sets carefully shaped uncut diamonds and polished multicoloured gemstones in a gold or faux-metal base.",
+      "source_url": "https://en.wikipedia.org/wiki/Kundan",
+      "read_on": "2026-12-02",
+      "disputed": false
+    },
+    {
+      "id": "kundan-3",
+      "topic": "kundan",
+      "claim": "In kundan work, enamelling (meenakari) is used to define the design details of the piece.",
+      "source_url": "https://en.wikipedia.org/wiki/Kundan",
+      "read_on": "2026-12-02",
+      "disputed": false
+    },
+    {
+      "id": "meenakari-1",
+      "topic": "meenakari",
+      "claim": "Meenakari colours a surface by enamelling: coloured powdered glass is fused onto it with intense heat.",
+      "source_url": "https://en.wikipedia.org/wiki/Meenakari",
+      "read_on": "2026-12-02",
+      "disputed": false
+    },
+    {
+      "id": "meenakari-2",
+      "topic": "meenakari",
+      "claim": "In India, Rajasthan and Gujarat are most famous for meenakari artefacts and jewellery.",
+      "source_url": "https://en.wikipedia.org/wiki/Meenakari",
+      "read_on": "2026-12-02",
+      "disputed": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "cameras": [
+    { "id": "macro_push", "label": "Macro push", "desc": "slow push-in from 1.0x to ~1.35x toward the focus point" },
+    { "id": "slow_orbit_pan", "label": "Slow orbit pan", "desc": "gentle horizontal drift with a slight tilt, product stays centred" },
+    { "id": "rack_reveal", "label": "Rack reveal", "desc": "starts soft-focused and dim, sharpens and brightens to reveal" },
+    { "id": "still_hold", "label": "Still hold", "desc": "locked frame with a light sweep passing over" }
+  ],
+  "grades": [
+    { "id": "diya", "label": "Diya", "desc": "warm amber, lamp-lit" },
+    { "id": "ivory", "label": "Ivory", "desc": "soft, bright, low contrast" },
+    { "id": "midnight", "label": "Midnight", "desc": "cool deep blue with a dark vignette" }
+  ],
+  "fonts": ["Georgia", "Palatino Linotype", "serif"]
+}
