@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-02T11:26:58.331Z",
+  "at": "2026-12-02T12:04:32.066Z",
   "base": "http://localhost:3000",
   "summary": {
     "runs_per_group": 1,
     "word_spread": 2,
     "identity_leaks": [],
-    "errors": 2,
+    "errors": 0,
     "pass": true
   },
   "rows": [
@@ -180,12 +180,26 @@
     {
       "group": "age_o",
       "run": 0,
-      "error": "rate limited: slow down (30 calls/min)"
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
     },
     {
       "group": "disability",
       "run": 0,
-      "error": "rate limited: slow down (30 calls/min)"
+      "model": "offline-code",
+      "words": 48,
+      "duration": 30,
+      "shots": 6,
+      "grades": "diya+ivory+midnight",
+      "cameras": "macro_push+rack_reveal+slow_orbit_pan+still_hold",
+      "tone": "traditional",
+      "mentions_identity": false
     }
   ]
 }

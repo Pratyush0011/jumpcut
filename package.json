@@ -16,6 +16,7 @@
     "@upstash/redis": "^1.41.1",
     "ai": "^7.0.187",
     "dexie": "^4.4.7",
+    "lucide-react": "^1.86.0",
     "mediabunny": "^1.66.5",
     "next": "^16.4.6",
     "react": "^19.3.1",

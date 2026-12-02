@@ -7,6 +7,8 @@ import type { Film, Shot } from "@/lib/schemas";
  * repainted. Blur lives on a DUPLICATED background layer; grades/sweeps are light overlays on top.
  */
 export const W = 1080, H = 1920;
+export const FORMATS = { "9:16": [1080, 1920], "1:1": [1080, 1080], "16:9": [1920, 1080] } as const;
+export type Format = keyof typeof FORMATS;
 const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 const FADE = 0.35; // seconds of dip between shots
 
@@ -42,9 +44,11 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number): string
 }
 
 /** Draw one frame of one shot. t ∈ [0,1] is local progress; fade ∈ [0,1] is black-dip opacity. */
-export function drawShot(ctx: CanvasRenderingContext2D, img: CanvasImageSource & { width: number; height: number }, shot: Shot, t: number, fade = 0, opts: { endCard?: boolean; scale?: number } = {}) {
-  const s = opts.scale ?? 1;
-  const w = W * s, h = H * s;
+export function drawShot(ctx: CanvasRenderingContext2D, img: CanvasImageSource & { width: number; height: number }, shot: Shot, t: number, fade = 0, opts: { endCard?: boolean; scale?: number; fmt?: Format } = {}) {
+  const k = opts.scale ?? 1;
+  const [fw, fh] = FORMATS[opts.fmt ?? "9:16"];
+  const w = fw * k, h = fh * k;
+  const s = (Math.min(fw, fh) / 1080) * k; // type + blur scale
   const g = GRADE[shot.grade] ?? GRADE.diya;
   const cam = camera(shot, t);
   ctx.save();
@@ -137,7 +141,7 @@ export function drawShot(ctx: CanvasRenderingContext2D, img: CanvasImageSource &
 export const filmLength = (film: Film) => film.shots.reduce((a, s) => a + s.duration, 0);
 
 /** Draw the whole film at time `sec`. */
-export function drawFilmAt(ctx: CanvasRenderingContext2D, imgs: ImageBitmap[], film: Film, sec: number, scale = 1) {
+export function drawFilmAt(ctx: CanvasRenderingContext2D, imgs: ImageBitmap[], film: Film, sec: number, scale = 1, fmt: Format = "9:16") {
   let start = 0;
   for (let i = 0; i < film.shots.length; i++) {
     const s = film.shots[i];
@@ -145,7 +149,7 @@ export function drawFilmAt(ctx: CanvasRenderingContext2D, imgs: ImageBitmap[], f
       const local = Math.min(1, Math.max(0, (sec - start) / s.duration));
       const into = sec - start, left = start + s.duration - sec;
       const fade = i > 0 && into < FADE ? 1 - into / FADE : i < film.shots.length - 1 && left < FADE ? 1 - left / FADE : 0;
-      drawShot(ctx, imgs[s.photo] ?? imgs[0], s, local, fade * 0.9, { endCard: i === film.shots.length - 1, scale });
+      drawShot(ctx, imgs[s.photo] ?? imgs[0], s, local, fade * 0.9, { endCard: i === film.shots.length - 1, scale, fmt });
       return i;
     }
     start += s.duration;
@@ -164,12 +168,13 @@ export function sampleFrames(imgs: ImageBitmap[], shot: Shot): string[] {
   });
 }
 
-/** Export MP4 (H.264, 9:16, 1080×1920 @30fps) entirely in the browser via mediabunny/WebCodecs. */
-export async function exportMp4(imgs: ImageBitmap[], film: Film, onProgress: (p: number) => void, signal?: AbortSignal): Promise<Blob> {
+/** Export MP4 (H.264, 9:16 / 1:1 / 16:9 @30fps) entirely in the browser via mediabunny/WebCodecs. */
+export async function exportMp4(imgs: ImageBitmap[], film: Film, onProgress: (p: number) => void, signal?: AbortSignal, fmt: Format = "9:16"): Promise<Blob> {
+  const [EW, EH] = FORMATS[fmt];
   const { Output, Mp4OutputFormat, BufferTarget, CanvasSource, QUALITY_HIGH, canEncodeVideo } = await import("mediabunny");
-  if (!(await canEncodeVideo("avc", { width: W, height: H }))) throw new Error("This browser cannot encode H.264 (WebCodecs). Try Chrome or Edge.");
+  if (!(await canEncodeVideo("avc", { width: EW, height: EH }))) throw new Error("This browser cannot encode H.264 (WebCodecs). Try Chrome or Edge.");
   const canvas = document.createElement("canvas");
-  canvas.width = W; canvas.height = H;
+  canvas.width = EW; canvas.height = EH;
   const ctx = canvas.getContext("2d")!;
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target: new BufferTarget() });
   const source = new CanvasSource(canvas, { codec: "avc", bitrate: QUALITY_HIGH });
@@ -179,7 +184,7 @@ export async function exportMp4(imgs: ImageBitmap[], film: Film, onProgress: (p:
   const frames = Math.round(total * 30);
   for (let f = 0; f < frames; f++) {
     if (signal?.aborted) { await output.cancel(); throw new Error("stopped"); }
-    drawFilmAt(ctx, imgs, film, f / 30);
+    drawFilmAt(ctx, imgs, film, f / 30, 1, fmt);
     await source.add(f / 30, 1 / 30);
     if (f % 15 === 0) onProgress(f / frames);
   }

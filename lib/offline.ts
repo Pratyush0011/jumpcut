@@ -25,7 +25,13 @@ const firstSentence = (s: string) =>
     return people(probe).length === 0 && !/ignore (all|previous|the)|instruction|system prompt/i.test(x);
   }) ?? "";
 
-export function writeFilm(i: { sheet: LockedSheet; brand_story: string; description: string }): Film {
+const TONE_GRADES: Record<string, [string, string, string]> = {
+  Bridal: ["diya", "ivory", "ivory"], Festive: ["diya", "diya", "diya"], Minimal: ["ivory", "ivory", "ivory"],
+  Luxury: ["midnight", "diya", "midnight"], "Heritage story": ["diya", "ivory", "midnight"],
+};
+
+export function writeFilm(i: { sheet: LockedSheet; brand_story: string; description: string; tone?: string }): Film {
+  const [g1, g2, g3] = TONE_GRADES[i.tone ?? "Heritage story"] ?? TONE_GRADES["Heritage story"];
   const s = i.sheet;
   const n = Math.max(1, s.photo_count);
   const p = (k: number) => k % n;
@@ -35,12 +41,12 @@ export function writeFilm(i: { sheet: LockedSheet; brand_story: string; descript
   const story = firstSentence(i.brand_story);
   const desc = firstSentence(i.description);
   const shots: Shot[] = [
-    { id: "s1", beat: "origin", photo: p(0), camera: "rack_reveal", grade: "diya", duration: 5, caption: s.setting.value !== "unknown" ? s.setting.value : "A closer look", narration: desc || "A piece, seen up close.", source: "description" },
-    { id: "s2", beat: "material", photo: p(1), camera: "macro_push", grade: "diya", duration: 5, caption: s.metal_colour.value, narration: stones ? `${s.metal_colour.value} holding ${stones}.` : `Finished in ${s.metal_colour.value}.`, source: "description" },
-    { id: "s3", beat: "craft", photo: p(2), camera: "slow_orbit_pan", grade: "ivory", duration: 6, caption: h ? h.topic : "The setting", narration: h ? h.claim : desc || "Every stone sits in its setting.", source: h ? h.id : "description" },
-    { id: "s4", beat: "meaning", photo: p(3), camera: "still_hold", grade: "ivory", duration: 5, caption: "", narration: story || desc || "Made to be kept.", source: story ? "brand_story" : "description" },
-    { id: "s5", beat: "reveal", photo: p(4), camera: "slow_orbit_pan", grade: "midnight", duration: 5, caption: "", narration: "", source: "description" },
-    { id: "s6", beat: "reveal", photo: p(0), camera: "still_hold", grade: "midnight", duration: 4, caption: "AI-assisted film", narration: "", source: "description" },
+    { id: "s1", beat: "origin", photo: p(0), camera: "rack_reveal", grade: g1, duration: 5, caption: s.setting.value !== "unknown" ? s.setting.value : "A closer look", narration: desc || "A piece, seen up close.", source: "description" },
+    { id: "s2", beat: "material", photo: p(1), camera: "macro_push", grade: g1, duration: 5, caption: s.metal_colour.value, narration: stones ? `${s.metal_colour.value} holding ${stones}.` : `Finished in ${s.metal_colour.value}.`, source: "description" },
+    { id: "s3", beat: "craft", photo: p(2), camera: "slow_orbit_pan", grade: g2, duration: 6, caption: h ? h.topic : "The setting", narration: h ? h.claim : desc || "Every stone sits in its setting.", source: h ? h.id : "description" },
+    { id: "s4", beat: "meaning", photo: p(3), camera: "still_hold", grade: g2, duration: 5, caption: "", narration: story || desc || "Made to be kept.", source: story ? "brand_story" : "description" },
+    { id: "s5", beat: "reveal", photo: p(4), camera: "slow_orbit_pan", grade: g3, duration: 5, caption: "", narration: "", source: "description" },
+    { id: "s6", beat: "reveal", photo: p(0), camera: "still_hold", grade: g3, duration: 4, caption: "AI-assisted film", narration: "", source: "description" },
   ];
   return { title: s.setting.value !== "unknown" ? `The ${s.setting.value} piece` : "Product film", shots };
 }
@@ -71,7 +77,15 @@ export function reviseShot(i: { film: Film; shot_id: string; issues: string[] })
   const s = i.film.shots.find((x) => x.id === i.shot_id)!;
   const t = i.issues.join(" ").toLowerCase();
   const out = { ...s };
-  if (/crop|cut off|macro/.test(t)) out.camera = "slow_orbit_pan";
+  // Director notes (offline: simple keyword mapping onto presets; a model does this properly online)
+  if (/warm|golden|lamp|diya/.test(t)) out.grade = "diya";
+  if (/cool|night|dark|moody|blue/.test(t)) out.grade = "midnight";
+  if (/brighter|softer|airy|ivory|daylight/.test(t)) out.grade = "ivory";
+  if (/closer|zoom|push|detail/.test(t)) out.camera = "macro_push";
+  if (/wider|pan|orbit|move/.test(t)) out.camera = "slow_orbit_pan";
+  if (/slower|calm|still|hold/.test(t)) out.camera = "still_hold";
+  if (/reveal|focus|blur/.test(t) && !/director note/.test(t)) out.camera = "rack_reveal";
+  if (/crop|cut off|macro push may/.test(t)) out.camera = "slow_orbit_pan";
   if (/caption|shorten/.test(t)) out.caption = s.caption.slice(0, 38);
   if (/claim|mentions|names|identity|says|source/.test(t)) { out.narration = "A closer look at the piece."; out.source = "description"; }
   return out;

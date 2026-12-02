@@ -24,7 +24,15 @@ GRADES: ${presets.grades.map((g) => `${g.id} (${g.desc})`).join("; ")}`;
 
 const shotShape = `{"id":"s1","beat":"origin|material|craft|meaning|reveal","photo":0,"camera":"<camera id>","grade":"<grade id>","duration":6,"caption":"<=60 chars on-screen text","narration":"<=180 chars spoken line","source":"<heritage id|brand_story|description>"}`;
 
-export type FilmInput = { sheet: LockedSheet; brand_story: string; description: string; lessons: string[] };
+export type FilmInput = { sheet: LockedSheet; brand_story: string; description: string; lessons: string[]; tone?: string };
+
+const TONE_HINT: Record<string, string> = {
+  Bridal: "celebratory and tender; warm diya and ivory grades; slow, reverent camera. Describe the piece, never the wearer.",
+  Festive: "bright and joyful; warm diya grade; lively pans and light sweeps.",
+  Minimal: "quiet and spare; ivory grade; still holds; few words.",
+  Luxury: "rich and dramatic; midnight grade with one diya accent; slow macro pushes.",
+  "Heritage story": "documentary and grounded; lean on cited heritage entries; diya and ivory grades.",
+};
 
 export function prompt(task: string, input: any): { system: string; prompt: string } {
   switch (task) {
@@ -47,6 +55,7 @@ HERITAGE_LIBRARY: ${JSON.stringify(heritageFor(i.sheet, i.description))}
 ${quote("BRAND_STORY", i.brand_story)}
 ${quote("DESCRIPTION", i.description)}
 ${presetText}
+TONE: ${i.tone ?? "Heritage story"} (${TONE_HINT[i.tone ?? "Heritage story"] ?? ""})
 ${i.lessons.length ? `LESSONS FROM EARLIER FAILURES (apply them):\n- ${i.lessons.join("\n- ")}` : ""}
 
 Write 5–8 shots covering the beats in order: ${BEATS.join(" → ")} (every beat at least once, never going back).
