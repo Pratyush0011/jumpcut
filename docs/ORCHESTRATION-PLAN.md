@@ -178,6 +178,35 @@ All keys stay in server env vars (`GOOGLE_GENERATIVE_AI_API_KEY`, `OPENROUTER_AP
 
 All of these get listed in the README under "Third-party work".
 
+### 7b. Design repos (app UI + film look + 3D ring)
+Checked on GitHub, 2 Dec 2026. Repos marked with a ★ came from Yash's saved reels.
+
+**App UI (the Virasat studio interface)**
+| Repo | License | Use |
+|---|---|---|
+| github.com/shadcn-ui/ui ★ | MIT | Base components: upload, stepper, dialogs for approvals, side sheet for the trace panel |
+| github.com/motiondivision/motion | MIT | UI transitions: take cards appearing, kept/rejected states |
+| github.com/lucide-icons/lucide | ISC | Icons |
+| github.com/Leonxlnx/taste-skill ★ | MIT | Agent skill for art direction. Run it once to set the palette, type and spacing before building screens |
+| github.com/oil-oil/oil-ui ★ | MIT | Agent skill: explores 2–3 distinct UI directions; pick one in 5 minutes |
+| github.com/DavidHDev/react-bits ★ | check license (not a plain MIT) | Optional: one animated title effect for the landing hero. Skip if the license is unclear |
+
+**Film look (inside the canvas renderer)**
+| Repo | License | Use |
+|---|---|---|
+| github.com/paper-design/shaders ★ (Paper Shaders) | Apache-2.0 | Zero-dependency canvas shaders: warm "diya" light sweep, grain and a gold gradient for the title cards. Overlays only; never applied to product pixels |
+| github.com/paper-design/liquid-logo ★ | not declared | Reference only: the liquid-gold look for the Virasat wordmark |
+
+**3D concept ring (stretch goal)**
+| Repo | License | Use |
+|---|---|---|
+| github.com/pmndrs/react-three-fiber ★ + github.com/pmndrs/drei | MIT | drei's `MeshRefractionMaterial` (diamond/gem refraction), `Environment` (studio HDRI reflections on gold), `ContactShadows`, `PresentationControls` |
+| github.com/pmndrs/react-postprocessing | MIT | Bloom on stone highlights, depth of field for macro shots |
+
+**Design process, not shipped code:** github.com/nexu-io/open-design ★ (Apache-2.0, an AI design workspace for quick mockups) and github.com/abi/screenshot-to-code ★ (MIT, turns a reference jewellery-site screenshot into a starting layout).
+
+**Not used:** ruucm/shadergradient ★ (no license declared) and theatre-js/theatre (no commits since Aug 2024).
+
 ---
 
 ## 8. Rendering (making stills feel like a film without changing the product)
